@@ -1,0 +1,72 @@
+/* Firefox userChrome.css */
+/* Reduce height of tabs and URL bar */
+
+/* Make the entire tab bar (toolbar) shorter */
+#TabsToolbar {
+  height: 28px !important;
+  min-height: 28px !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+#tabbrowser-tabs {
+  --tab-min-height: 24px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+.tabbrowser-tab {
+  max-height: 24px !important;
+  min-height: 24px !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+.tab-content {
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.tab-label-container {
+  display: flex !important;
+  align-items: center !important;
+  margin-top: 1px !important;
+}
+
+.tab-icon-image {
+  margin-top: 1px !important;
+  margin-bottom: 0px !important;
+}
+
+.tab-close-button {
+  margin-top: 1px !important;
+  padding: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.tab-background {
+  height: 24px !important;
+}
+
+/* Make navigation bar (toolbar containing URL bar) shorter */
+#nav-bar {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+#nav-bar toolbarbutton {
+  padding: 0px 4px !important;
+}
+
+#urlbar-container {
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+}
