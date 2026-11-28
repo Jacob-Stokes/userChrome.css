@@ -1,57 +1,70 @@
 /* Firefox userChrome.css */
-/* Reduce height of tabs and URL bar */
-
-/* Make the entire tab bar (toolbar) shorter */
+/* Compact horizontal tabs: keep the background and contents on one centre line. */
 #TabsToolbar {
   height: 28px !important;
   min-height: 28px !important;
-  margin-top: 0px !important;
-  margin-bottom: 0px !important;
-  padding-top: 0px !important;
-  padding-bottom: 0px !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
 }
 
-#tabbrowser-tabs {
+#tabbrowser-tabs[orient="horizontal"] {
   --tab-min-height: 24px !important;
+  --tab-margin-block: 2px !important;
+  --tabstrip-min-height: 28px !important;
   height: 28px !important;
   min-height: 28px !important;
 }
 
-.tabbrowser-tab {
-  max-height: 24px !important;
-  min-height: 24px !important;
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
 }
 
-.tab-content {
+#tabbrowser-tabs[orient="horizontal"] .tab-stack {
+  height: 28px !important;
+  min-height: 0 !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-background {
+  box-sizing: border-box !important;
   height: 24px !important;
+  min-height: 24px !important;
+  margin-block: 2px !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-content {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  min-height: 0 !important;
   display: flex !important;
   align-items: center !important;
-  padding-top: 0px !important;
-  padding-bottom: 0px !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
 }
 
-.tab-label-container {
-  display: flex !important;
-  align-items: center !important;
-  margin-top: 1px !important;
+#tabbrowser-tabs[orient="horizontal"] :is(.tab-icon-stack, .tab-label-container, .tab-icon-image, .tab-close-button) {
+  margin-block: 0 !important;
+  align-self: center !important;
 }
 
-.tab-icon-image {
-  margin-top: 1px !important;
-  margin-bottom: 0px !important;
+#tabbrowser-tabs[orient="horizontal"] .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
 }
 
-.tab-close-button {
-  margin-top: 1px !important;
+#tabbrowser-tabs[orient="horizontal"] .tab-close-button {
+  box-sizing: border-box !important;
   padding: 2px !important;
   width: 16px !important;
   height: 16px !important;
 }
 
-.tab-background {
-  height: 24px !important;
+/* Slightly larger tab titles (fits within the compact 28px strip) */
+#tabbrowser-tabs[orient="horizontal"] .tab-label {
+  font-size: 1.08em !important;
 }
 
 /* Make navigation bar (toolbar containing URL bar) shorter */
@@ -69,4 +82,43 @@
 #urlbar-container {
   margin-top: 0px !important;
   margin-bottom: 0px !important;
+}
+
+/* Slightly larger URL bar text */
+#urlbar-input {
+  font-size: 1.08em !important;
+}
+
+/* URL bar: fit the 28px nav bar and stop the open box growing up into the tabs */
+:root, .urlbar {
+  --urlbar-height: 27px !important;
+  --urlbar-container-padding-block: 2px !important;
+  --urlbar-background-overhang-open: 0px !important;
+  --urlbar-input-growth-open-block: 0px !important;
+}
+
+/* URL bar hangs 1px past the nav bar so its bottom border sits on the content separator */
+#urlbar-container {
+  padding-bottom: 0 !important;
+}
+
+/* Tab row: everything (tabs, +, window buttons, right-side icons) centred in 28px */
+#TabsToolbar {
+  --toolbarbutton-inner-padding: 4px !important;   /* 16px icon + 4px each side = 24px buttons */
+  --toolbarbutton-outer-padding: 2px !important;
+  align-items: center !important;
+}
+
+#TabsToolbar :is(.toolbar-items, #TabsToolbar-customization-target, .titlebar-buttonbox-container, .titlebar-spacer) {
+  height: 28px !important;
+  min-height: 0 !important;
+  align-items: center !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
+
+#TabsToolbar toolbarbutton {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  align-self: center !important;
 }
